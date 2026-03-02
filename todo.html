@@ -1,0 +1,312 @@
+<!-- <h1 class="ok">One</h1>
+<h1 class="ok">Two</h1>
+<script>
+    //div select
+    var div=document.querySelectorAll(".ok")
+    console.log(div[1])
+</script> -->
+
+<!-- <h1 class="ok">One</h1>
+<h1 class="ok">Two</h1>
+<script>
+    //div select
+    var div = document.querySelectorAll(".ok")
+    for(i=0;i=div.length;i+1){//loop method to print all the elements in the array
+        // console.log(div[i])//div[i] is a array //which is print all the element inside the array with tags
+        console.log(div[i].textContent)//print only the element without tags
+    }
+</script> -->
+
+
+<!-- Creation of Element -->
+<!-- <div id="box">
+    <p>Hello</p>
+</div>
+<script>
+    var p=document.createElement("h1")
+    p.innerHTML="Bye"
+    console.log(p)
+</script> -->
+
+
+<!-- Append and prepend element by using getElementById -->
+<!-- <div id="box">
+    <p>Hello</p>
+</div>
+<script>
+    var h1Element=document.createElement("h1")//create an element
+    h1Element.innerHTML="Bye"
+    var box=document.getElementById("box")
+    box.append(h1Element)//adding element at the last
+    box.prepend(h1Element)//adding element at the first
+</script> -->
+
+<!-- again -->
+<!-- <div id="box">
+    <h1>Hello</h1>
+</div>
+<script>
+    var h1=document.createElement("h1")
+    h1.innerHTML="Bye"
+    var box=document.getElementById("box")
+    box.append(h1)
+    box.prepend(h1)
+</script> -->
+
+
+<!-- Append and prepend by using querySelector -->
+<!-- <div>
+    <h1>Hello</h1>
+</div>
+<script>
+    var div=document.querySelector("div")
+    div.append("Hello")//append element
+    div.prepend("bye")//prepend element
+</script> -->
+
+<!-- InsertAdjacentElement - append and prepend -->
+<!-- <div>
+    <h1>Pooja</h1>
+    <h1>Senthillkumar</h1>
+</div>
+<script>
+    var div=document.querySelector("div")
+    var h1=document.createElement("h1")
+    h1.textContent="Ambika"
+    div.insertAdjacentElement("beforebegin",h1)//options are: beforeBegin, beforeend, afterbegin, afterend
+</script> -->
+
+
+<!-- Delete element -->
+<!-- <div>
+    <h1>Hello</h1>
+    <p>esdfgjhkjk</p>
+</div>
+<script>
+    var h1=document.querySelector("h1")
+    var p=document.querySelector("p")
+    h1.remove()
+</script> -->
+
+
+<!-- TODO list-basic(without entering any value in the input)-->
+<!-- <input>
+<button onclick="add()">Add</button>
+<ul id="list-container">
+    <li>Apple
+    <button>Delete</button></li>
+    <li>Banana</li>
+</ul>
+<script>
+    //selecting ul
+    var ul=document.getElementById("list-container")
+    function add(){
+        var listitem=document.createElement("li")
+        listitem.textContent="Apple"
+        ul.append(listitem)
+    }
+</script> -->
+
+
+<!-- TODO list-basic(with entering any value in the input)-->
+<!-- <input id="input">
+<button onclick="add()">Add</button>
+<ul id="list-container">
+    <li>Apple<button>Delete</button></li>
+    <li>Banana</li>
+    <li>Grapes</li>
+</ul>
+<script>
+    var ul=document.getElementById("list-container")
+    var input=document.getElementById("input")
+    function add(){
+        var listitem=document.createElement("li")
+        listitem.textContent=input.value
+        ul.append(listitem)
+    }
+</script> -->
+
+<!-- TODO list-basic(with entering any value in the input and operating delete option)-->
+<!-- <input id="input">
+<button onclick="add()">Add</button>
+<ul id="list-container">
+    <li>Apple<button onclick="deleteItem(event)">Delete</button></li>
+    <li>Banana</li>
+    <li>Grapes</li>
+</ul>
+<script>
+    var ul = document.getElementById("list-container")
+    var input = document.getElementById("input")
+    function add() {
+        var listitem = document.createElement("li")
+        listitem.textContent = input.value
+        ul.append(listitem)
+    }
+    function deleteItem(event){
+        event.target.parentElement.remove()
+    }
+</script> -->
+
+
+<!-- TODO list-advance(the delete button should be listed in all the entered elements and should perform its action)-->
+<!-- <input id="input">
+<button onclick="add()">Add</button>
+<ul id="list-container">
+    <li>Apple<button onclick="deleteItem(event)">Delete</button></li>
+    <li>Banana</li>
+    <li>Grapes</li>
+</ul>
+<script>
+    var ul = document.getElementById("list-container")
+    var input = document.getElementById("input")
+    function add() {
+        var listitem = document.createElement("li")
+        listitem.innerHTML= input.value+ "<button onclick='deleteItem(event)'>Delete</button>"
+        ul.append(listitem)
+    }
+    function deleteItem(event) {
+        event.target.parentElement.remove()
+    }
+</script> -->
+
+
+
+<!-- TASK Complete TODO list-->
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        form {
+            margin: 20px auto;
+            padding: 15px;
+            border: 1px solid #ccc;
+            width: 300px;
+            border-radius: 8px;
+        }
+        input,
+        select,
+        button {
+            margin: 5px 0;
+            width: 90%;
+            padding: 5px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+        }
+        th {
+            background-color: #eee;
+        }
+        .delete-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<h1>STUDENT FORM</h1>
+<form id="studentForm">
+    <label>Name</label>
+    <input type="text">
+    <br>
+    <label>Age</label>
+    <input type="text">
+    <br>
+    <label>Gender</label>
+    <input type="radio" name="Gender">
+    <label>Male</label>
+    <input type="radio" name="Gender">
+    <label>Female</label>
+    <br>
+    <label>Course</label>
+    <select id="Course">
+        <option>Pyhton</option>
+        <option>Javascript</option>
+        <option>CPP</option>
+    </select>
+    <br>
+    <label>E-mail</label>
+    <input type="email">
+    <br>
+    <button style="background-color: aqua;">Save</button>
+</form>
+
+<table id="studentForm">
+    <thead>
+        <tr>
+            <th>NAME</th>
+            <th>AGE</th>
+            <th>COURSE</th>
+            <th>GENDER</th>
+            <th>EMAIL</th>
+            <th>ACTION</th>
+        </tr>
+    </thead>
+
+    <body>
+        <tr>
+            <td>Pooja</td>
+            <td>21</td>
+            <td>Python</td>
+            <td>Female</td>
+            <td>pooja@123</td>
+            <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+        </tr>
+    </body>
+</table>
+<script>
+function addStudent() {
+    var name=document.getElementById("name")
+    var age = document.getElementById("age")
+    var email = document.getElementById("email")
+    var course = document.getElementById("course")
+    var genderInputs=document.getElementById("gender")
+    var gender = "";
+        for (var i of genderInputs) {
+            if (i.checked) {
+                gender = i.value;
+            }
+        }
+
+        if (name === "" || age === "" || email === "" || gender === "") {
+            alert("Please fill all fields!");
+            return;
+    }
+     let table = document.getElementById("studentTable").getElementsByTagName('tbody')[0];
+        let newRow = table.insertRow();
+
+        newRow.insertCell(0).innerHTML = name;
+        newRow.insertCell(1).innerHTML = age;
+        newRow.insertCell(2).innerHTML = course;
+        newRow.insertCell(3).innerHTML = gender;
+        newRow.insertCell(4).innerHTML = email;
+        newRow.insertCell(5).innerHTML = `<button class="delete-btn" onclick="deleteRow(this)">Delete</button>`;
+
+        // clear input fields
+        document.getElementById("studentForm").reset();
+        }
+
+        function deleteRow(button) {
+            let row = button.parentElement.parentElement;
+            row.remove();
+        }
+</script>
+</body>
+</html> -->
+
